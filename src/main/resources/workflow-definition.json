@@ -1,0 +1,53 @@
+{
+	"instanceId": "wf-instance-12345",
+	"currentState": "co.abc.ws_prod.createPurchaseReq.states.1",
+	"workflowCode": "createPurchaseReq",
+	"version": 1,
+	"variables": {},
+	"status": "RUNNING",
+	"lastUpdatedTime": "2024-12-11T10:20:30Z",
+	"states": [
+		{
+		  "id": "co.abc.ws_prod.createPurchaseReq.states.1",
+		  "type": "START"
+		},
+		{
+		  "id": "co.abc.ws_prod.createPurchaseReq.states.2",
+		  "type": "STOP"
+		},
+		{
+		  "id": "co.abc.ws_prod.createPurchaseReq.states.3",
+		  "type": "STATE"
+		}
+	],	
+	"node": {
+		"id": "co.abc.ws_prod.nodes.create_app.1",
+		"name": "Create Application",
+		"type": "MODULE_TASK",
+		"description": "capture purchase details",
+		"fromState": "co.abc.ws_prod.createPurchaseReq.states.1", 
+		"toState": "co.abc.ws_prod.createPurchaseReq.states.2",
+		"entryCriteria": [
+		  {
+			"type": "requiredContextFields",
+			"fields": [
+			  "itemName",
+			  "quantity",
+			  "justification"
+			]
+		  }
+		],  
+		"exitCriteria": [
+		  {
+			"type": "PublishToContext",
+			"fields": [
+			  "requisitionNo"
+			]
+		  }
+		],
+		"attributes": {
+		  "moduleName": "applications",
+		  "moduleAction":"CREATE_APPLICATION"
+		}
+    }
+}
